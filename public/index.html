@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canlı Dünya Kameraları</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#101512;color:#eaf4ed}body{margin:0}main{max-width:980px;margin:auto;padding:clamp(14px,4vw,40px)}h1{font-size:clamp(1.9rem,5vw,3.2rem);margin:0 0 20px;letter-spacing:-.05em}.selects{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px}label,select{display:block}select{width:100%;font:inherit;padding:10px;margin-top:5px;background:#202c24;color:inherit;border:1px solid #485c4d;border-radius:8px}#screen{aspect-ratio:16/9;background:#171f1b;border:1px solid #485c4d;border-radius:12px;overflow:hidden;margin:16px 0}#screen>*{width:100%;height:100%;display:block;border:0;object-fit:contain}a{color:#a8fa72}p{color:#c0cdc4}.links{display:flex;gap:12px;flex-wrap:wrap}@media(max-width:650px){.selects{grid-template-columns:1fr}}
+
+/* Trafik Pulse background */
+:root{--tp-bg:#000;--tp-surface:#1b1c20;--tp-blue:#264aff}
+body{background:var(--tp-bg);color:#f7f9ff}
+
+#world-cameras{margin-block:clamp(24px,5vw,62px);width:calc(100% - 32px);box-sizing:border-box;border-radius:clamp(20px,3.4vw,34px);border:1px solid #282e48;background:radial-gradient(ellipse at 85% 12%,#202d59,transparent 62%),var(--tp-surface);box-shadow:0 0 52px #1428d388}
+
+/* Trafik Pulse shared palette */
+:root{--tp-night:#070b13;--tp-graphite:#111825;--tp-pane:#151f30;--tp-steel:#314565;--tp-ice:#a8d5ff;--tp-blue:#6299ea;--tp-copy:#f1f6ff;--tp-muted:#abbcd3}
+body{color:var(--tp-copy);background:radial-gradient(ellipse at 75% 0%,#182b47 0,transparent 57%),var(--tp-night)}
+body>header{background:#090e19;border-color:#202e44}
+body>main p{color:var(--tp-muted)}
+.tp-uv-brand text{fill:#153352}
+
+.grid>.panel:first-child{background:radial-gradient(ellipse at 82% 10%,#243b5b 0%,transparent 59%),var(--tp-graphite);border-color:var(--tp-steel)}
+.grid::before{background:linear-gradient(105deg,#254776,#3e68af 63%,#1c345c);opacity:.49}
+.grid>.panel+.panel,main>details.panel,#world-cameras{background:var(--tp-graphite);border-color:var(--tp-steel)}
+.feed{border-color:#6f9adb;box-shadow:0 0 0 2px #26477691,0 0 25px #4e7fca74,0 0 48px #314d7c65}
+.tp-round-stats{background:radial-gradient(ellipse at 87% 0%,#253d60 0%,transparent 60%),var(--tp-pane);border-color:var(--tp-steel)}
+.tp-round-stats .stat,.market,.slip,.phase-banner{border-color:var(--tp-steel)}
+.tp-round-stats .stat:first-child,.phase-banner{background:#1b3151}
+.tp-market-tabs,.tp-glass-menu{background:#101a2a}
+#options .market,#options .prices{background:var(--tp-graphite)}#options .option{background:#1b2a43;border-top-color:var(--tp-steel)}
+#options .option[aria-pressed=true],.tp-market-tabs button[aria-pressed=true]{background:#223b64;color:#e1efff}
+.tp-static-title{color:var(--tp-ice)}@supports(background-clip:text){.tp-static-title{background-image:linear-gradient(#d0e8ff,#6799e1);color:transparent}}
+</style>
+<main id="world-cameras">
+<h1>Canlı Dünya Kameraları</h1>
+<p><a href="/oyun.html">Trafik Pulse oyununu aç</a></p>
+<div class="selects">
+  <label>Ülke<select data-country><option value="">Ülke seç</option></select></label>
+  <label>Şehir<select data-city disabled><option value="">Şehir seç</option></select></label>
+  <label>Kamera<select data-camera disabled><option value="">Kamera seç</option></select></label>
+</div>
+<p data-status role="status"></p>
+<div id="screen" data-screen></div>
+<div class="links"><a data-watch hidden target="_blank" rel="noopener noreferrer">Kaynağında aç</a></div>
+<p>Webcams provided by <a href="https://www.windy.com/">windy.com</a> - <a href="https://www.windy.com/webcams/add">add new webcam</a></p>
+</main>
+<script type="module">
+import {mountCameraPanel} from './camera-panel.js';
+mountCameraPanel(document.querySelector('#world-cameras'));
+</script>
+</html>

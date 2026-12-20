@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trafik Pulse · Giriş</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui,sans-serif;background:#05070c;color:#f7f9ff}*{box-sizing:border-box}body{min-height:100svh;display:grid;place-items:center;margin:0;padding:20px}main{width:min(100%,430px);padding:28px;background:#0a1224;border:1px solid #2a3856;border-radius:16px}h1{margin:0 0 20px}button,input{font:inherit;padding:11px;border:1px solid #465575;border-radius:8px;background:#101d36;color:inherit}button{cursor:pointer}button[aria-pressed=true],button[type=submit]{background:#fff;color:#0a1224}label{display:grid;gap:6px;margin:14px 0}p{color:#b6c2d9}#status{min-height:1.4em}button[type=submit]{width:100%;font-weight:750}
+/* From Uiverse.io by jeremy_4982 - https://uiverse.io/jeremy_4982/massive-falcon-52
+MIT License, Copyright (c) Hashir-Ahmed123 - https://uiverse.io/profile/Hashir-Ahmed123, jeremy_4982 (GlassLess)
+From Uiverse.io by Nawsome - https://uiverse.io/Nawsome/new-snail-22
+MIT License, Copyright (c) Nawsome
+From Uiverse.io by Lissy2019 - https://uiverse.io/Lissy2019/fat-wasp-24
+MIT License, Copyright (c) SelfMadeSystem - https://uiverse.io/SelfMadeSystem/pretty-treefrog-77, Lissy2019
+From Uiverse.io by vinodjangid07 - https://uiverse.io/vinodjangid07/tall-termite-79
+MIT License, Copyright (c) vinodjangid07 (Vinod Jangid)
+From Uiverse.io by boryanakrasteva - https://uiverse.io/boryanakrasteva/sour-cow-47
+MIT License, Copyright (c) boryanakrasteva (Boryana)
+From Uiverse.io by m1her - https://uiverse.io/m1her/splendid-rat-12
+MIT License, Copyright (c) m1her (Maher Nas) */
+.tp-uv-brand{width:clamp(166px,27vw,240px);height:auto;display:block;overflow:visible}
+.tp-uv-brand text{font:900 38px system-ui,sans-serif;letter-spacing:-1px;fill:#102b46;stroke-width:1.7;paint-order:fill stroke;animation:tpUvDash 2s ease-in-out infinite,tpUvOffset 2s linear infinite}
+.tp-uv-brand .tp-uv-word-two{animation-delay:-.55s}
+@keyframes tpUvDash{0%{stroke-dasharray:0 1 359 0}50%{stroke-dasharray:0 359 1 0}100%{stroke-dasharray:359 1 0 0}}
+@keyframes tpUvOffset{0%{stroke-dashoffset:385}100%{stroke-dashoffset:5}}
+.tp-uv-loading{--loader-size:35px;display:inline-grid;place-items:center;width:calc(var(--loader-size) + 10px);height:calc(var(--loader-size) + 10px);border-radius:50%;background:#e2eaff;flex:none}
+.tp-uv-loading[hidden],.tp-uv-load-row[hidden]{display:none!important}
+.tp-uv-loading-ring,.tp-uv-loading-ring div{width:var(--loader-size);height:var(--loader-size);animation:tpUvRotate 6s infinite linear;background-repeat:no-repeat;border-radius:50%;position:relative;overflow:hidden}
+.tp-uv-loading-ring div{position:absolute;top:5%;left:5%;width:90%;height:90%}
+.tp-uv-loading-ring::before,.tp-uv-loading-ring div::before{content:'';width:100%;height:50%;display:block;background:radial-gradient(transparent,transparent 65%,#000 65%,#000);background-size:100% 200%}
+@keyframes tpUvRotate{to{transform:rotate(360deg)}}
+.tp-uv-load-row{display:flex;align-items:center;gap:9px}.tp-uv-load-row p{margin:8px 0}
+.tp-uv-x{width:48px;height:48px;position:relative;display:grid;place-items:center;padding:0;border:1px solid #435477;border-radius:10px;background:#162039;color:#fff;cursor:pointer;overflow:hidden}
+.tp-uv-x-art{width:130px;height:50px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.39);pointer-events:none}
+.tp-uv-x-bar,.tp-uv-x-cross{position:absolute;inset:0;background:#000;border-radius:25px;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.tp-uv-x-bar{transform:rotate(45deg)}.tp-uv-x-cross{transform:rotate(-90deg)}
+.tp-uv-x-bubble{position:absolute;top:0;width:20px;height:20px;border-radius:50%;animation:tpUvShift var(--time) ease-in-out infinite}
+.tp-uv-x-bubble:nth-child(1){left:15px;z-index:1;--time:5s;background:radial-gradient(circle at 30% 30%,#ffb3c1,#e64980,#ff8787)}
+.tp-uv-x-bubble:nth-child(2){left:8px;z-index:2;--time:6s;background:radial-gradient(circle at 30% 30%,#edb3ff,#ac49e6,#fb87ff)}
+.tp-uv-x-bubble:nth-child(3){left:12px;z-index:3;--time:4s;background:radial-gradient(circle at 30% 30%,#b3d8ff,#4963e6,#87a7ff)}
+.tp-uv-x-bubble:nth-child(4){left:10px;z-index:4;--time:7s;background:radial-gradient(circle at 30% 30%,#b3ffbc,#35a32f,#75ba61)}
+@keyframes tpUvShift{0%,100%{transform:translate(0,15px)}16.67%{transform:translate(80px,13px)}33.34%,83.35%{transform:translate(40px,10px)}50.01%{transform:translate(40px,-30px)}66.68%{transform:translate(40px,55px)}}
+button.tp-uv-pay{width:130px;height:40px;display:flex;align-items:center;justify-content:center;background:#0f0f0f;border:none;color:#fff;font-weight:600;gap:8px;cursor:pointer;box-shadow:5px 5px 10px #0000001a;position:relative;overflow:hidden;transition:transform .3s;padding:0}
+.tp-uv-pay svg{width:16px;fill:white}.tp-uv-pay::before{width:130px;height:130px;position:absolute;content:"";background:white;border-radius:50%;left:-100%;top:0;transition:.3s;mix-blend-mode:difference}
+.tp-uv-pay:is(:hover,:focus-visible)::before{transform:translate(100%,-50%);border-radius:0}.tp-uv-pay:active{transform:translate(5px,5px)}
+button.tp-uv-delete{width:42px;height:42px;border:0;position:relative;border-radius:10px;box-shadow:1px 1px 5px .2px #00000035;transition:width .2s linear .2s;background:#eff4ff;color:#000;display:flex;align-items:center;overflow:hidden;padding:0}
+.tp-uv-delete:is(:hover,:focus-visible):enabled{width:120px}.tp-uv-delete span{opacity:0;visibility:hidden;white-space:nowrap;padding-left:10px;font-size:.83rem;font-weight:800;text-transform:uppercase;transition:.2s linear}
+.tp-uv-delete:is(:hover,:focus-visible):enabled span{opacity:1;visibility:visible;transition-delay:.35s}.tp-uv-delete svg{position:absolute;right:10px;width:22px;height:22px;transform:scale(.9);transition:.2s}
+.tp-uv-delete:is(:hover,:focus-visible):enabled svg{transform:scale(1.1)}
+.tp-uv-radio{display:flex;align-items:center;gap:2px;background:#000;padding:4px;border-radius:10px;max-width:max-content;isolation:isolate}
+.tp-uv-radio label{margin:0;width:clamp(64px,18vw,90px);height:50px;background:linear-gradient(#333,#242323);display:grid;place-items:center;padding:8px;transition:.1s linear;border-top:1px solid #4e4d4d;position:relative;cursor:pointer;box-shadow:0 17px 5px 1px #0003}
+.tp-uv-radio label:first-child{border-radius:6px 0 0 6px}.tp-uv-radio label:last-child{border-radius:0 6px 6px 0}
+.tp-uv-radio label:has(:checked){box-shadow:none;background:#1d1d1d;border-top:0}
+.tp-uv-radio label::before{content:'';position:absolute;inset:0 -1.5%;border-radius:10px;z-index:-1}
+.tp-uv-radio label:has(:checked)::before{background:linear-gradient(transparent 10%,#cae2fd63,transparent 90%)}
+.tp-uv-radio input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.tp-uv-radio label:has(:focus-visible){outline:2px solid #cae2fd;outline-offset:1px}.tp-uv-radio label:has(:disabled){opacity:.65;cursor:default}
+.tp-uv-radio span{color:#a4a4a4;font-size:15px;line-height:12px;font-weight:800;text-transform:uppercase;text-shadow:0 2px 3px #0005}
+.tp-uv-radio input:checked+span{color:#cae2fd;text-shadow:0 0 12px #cae2fd}
+.tp-uv-dialog{width:min(390px,calc(100% - 32px));border:1px solid #435477;border-radius:16px;background:#0a1224;color:white;padding:20px}.tp-uv-dialog::backdrop{background:#05070cbd}.tp-uv-dialog h2{margin:0}
+@media(prefers-reduced-motion:reduce){.tp-uv-brand text,.tp-uv-x-bubble,.tp-uv-loading-ring,.tp-uv-loading-ring div{animation:none}.tp-uv-x-bubble{transform:translate(0,15px)}}
+
+
+/* Trafik Pulse background */
+:root{--tp-bg:#000;--tp-surface:#1b1c20;--tp-blue:#264aff}
+body{background:var(--tp-bg);color:#f7f9ff}
+
+body>main{isolation:isolate;position:relative;border-radius:26px;border-color:#292d4b;background:radial-gradient(ellipse at 87% 3%,#25305b,transparent 60%),var(--tp-surface);box-shadow:0 0 42px #1428d388,0 0 86px #1428d350}
+
+
+/* Trafik Pulse shared palette */
+:root{--tp-night:#070b13;--tp-graphite:#111825;--tp-pane:#151f30;--tp-steel:#314565;--tp-ice:#a8d5ff;--tp-blue:#6299ea;--tp-copy:#f1f6ff;--tp-muted:#abbcd3}
+body{color:var(--tp-copy);background:radial-gradient(ellipse at 75% 0%,#182b47 0,transparent 57%),var(--tp-night)}
+body>header{background:#090e19;border-color:#202e44}
+body>main p{color:var(--tp-muted)}
+.tp-uv-brand text{fill:#153352}
+
+
+
+/* LightSpeed intro */
+.tp-intro[hidden],.tp-login-card[hidden]{display:none!important}
+.tp-intro{position:fixed;inset:0;z-index:10;overflow:hidden;isolation:isolate;background:#05080f}
+.tp-intro-scene{position:absolute;inset:0;overflow:hidden;background:#05080f}
+.tp-intro-scene.tp-light-fallback{background:radial-gradient(ellipse at 50% 48%,#345c92 0,#192d50 13%,#0b1428 35%,#05080f 75%)}
+.tp-light-canvas{width:100%;height:100%;display:block}
+.tp-light-fallback .tp-light-canvas{visibility:hidden}
+.tp-light-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#05080f 0%,#05080fa0 24%,transparent 57%),linear-gradient(90deg,#05080f88,transparent 70%)}
+.tp-light-caption{position:absolute;inset:auto clamp(18px,7vw,100px) clamp(85px,16vh,150px);margin:0;pointer-events:none;color:#f1f6ff;font:900 clamp(2.9rem,9vw,8rem)/.9 system-ui,sans-serif;letter-spacing:-.082em;text-transform:uppercase;text-shadow:0 12px 38px #05080f;animation:tp-light-caption .8s cubic-bezier(.21,.68,.28,1) both}
+.tp-light-caption span{color:var(--tp-ice,#a8d5ff)}
+.tp-intro-skip{position:absolute;z-index:3;right:clamp(12px,3vw,36px);bottom:clamp(12px,3vw,36px);background:#13213be8;color:#f0f6ff;border-color:#5372a0}
+.tp-light-progress{position:absolute;inset:auto 0 0;height:3px;background:#7fb9fc;transform-origin:left;animation:tp-light-progress 15s linear both}
+.tp-intro-scene.tp-light-exit{animation:tp-light-exit .6s cubic-bezier(.66,0,.32,1) both}
+.tp-login-card.tp-arrive{animation:tp-light-login .42s ease-out both}
+body>main.tp-login-card{background:linear-gradient(145deg,#18273f,var(--tp-graphite) 72%);border-color:var(--tp-steel);box-shadow:0 0 50px #203f7350}
+.tp-login-card button:not([aria-pressed=true]):not([type=submit]),.tp-login-card input{background:#0d1728;border-color:var(--tp-steel)}
+@keyframes tp-light-caption{from{opacity:0;transform:translateX(-42px)}to{opacity:1;transform:translateX(0)}}
+@keyframes tp-light-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes tp-light-exit{to{transform:translateX(103%)}}
+@keyframes tp-light-login{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.tp-intro-scene,.tp-light-caption,.tp-light-progress,.tp-login-card.tp-arrive{animation:none}}
+
+/* LightSpeed palette */
+:root{--tp-night:#040711;--tp-graphite:#101a2c;--tp-pane:#16243b;--tp-steel:#364e78;--tp-ice:#c5eaff;--tp-blue:#69a6ff;--tp-copy:#f4f8ff;--tp-muted:#bed0e9}
+body{position:relative;isolation:isolate;background:
+ radial-gradient(ellipse at 81% 14%,#12346a90,transparent 46%),
+ radial-gradient(ellipse at 14% 36%,#20226a6b,transparent 51%),var(--tp-night)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background:repeating-linear-gradient(118deg,transparent 0 74px,#4479f032 77px,#90cfff52 78px,transparent 80px 153px);
+ background-size:580px 580px;opacity:.64;mask-image:linear-gradient(transparent,#000 13%,#000 78%,transparent);
+ animation:tp-lightspeed-lines 23s linear infinite}
+@keyframes tp-lightspeed-lines{to{background-position:580px 580px}}
+@media(prefers-reduced-motion:reduce){body::before{animation:none}}
+
+body>main.tp-login-card{background:radial-gradient(ellipse at 100% 0,#234575 0,transparent 65%),#111b30;border-color:#416499;box-shadow:0 0 52px #397af46b,0 0 105px #27399540}
+.tp-intro-scene.tp-light-fallback{background:radial-gradient(ellipse at 50% 48%,#4a7bc4 0,#25397d 19%,#0b1428 48%,#05080f 83%)}
+</style>
+</head>
+<body><section class="tp-intro" id="trafficIntro" aria-label="Trafik Pulse açılışı" hidden>
+  <div class="tp-intro-scene" id="trafficIntroScene" aria-hidden="true">
+    <canvas id="lightSpeed" class="tp-light-canvas"></canvas>
+    <div class="tp-light-scrim"></div>
+    <p class="tp-light-caption">Trafik <span>Pulse</span></p>
+    <div class="tp-light-progress"></div>
+  </div>
+  <button class="tp-intro-skip" id="trafficIntroSkip" type="button">Girişe geç</button>
+</section>
+<main class="tp-login-card" id="loginCard">
+<h1><svg class="tp-uv-brand" viewBox="0 0 305 50" role="img" aria-label="Trafik Pulse" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="tp-login-deep" gradientUnits="userSpaceOnUse" x1="0" y1="46" x2="0" y2="0"><stop stop-color="#0369a1"/><stop offset="1" stop-color="#67e8f9"/></linearGradient><linearGradient id="tp-login-bright" gradientUnits="userSpaceOnUse" x1="0" y1="46" x2="0" y2="0"><stop stop-color="#0369a1"/><stop offset="1" stop-color="#22d3ee"/><animateTransform attributeName="gradientTransform" type="rotate" dur="8s" values="0 225 25;-270 225 25;-270 225 25;-540 225 25;-540 225 25;-810 225 25;-810 225 25;-1080 225 25;-1080 225 25" keyTimes="0;.125;.25;.375;.5;.625;.75;.875;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1" repeatCount="indefinite"/></linearGradient></defs><text x="3" y="39" textLength="148" lengthAdjust="spacingAndGlyphs" stroke="url(#tp-login-deep)">TRAFİK</text><text class="tp-uv-word-two" x="161" y="39" textLength="140" lengthAdjust="spacingAndGlyphs" stroke="url(#tp-login-bright)">PULSE</text></svg></h1>
+<button type="button" id="login" aria-pressed="true">Giriş yap</button>
+<button type="button" id="register" aria-pressed="false">Üye ol</button>
+<form id="form">
+<label>Kullanıcı adı<input id="username" autocomplete="username" required minlength="3" maxlength="24" pattern="[a-zA-Z0-9_.\-]{3,24}" autocapitalize="off" spellcheck="false"></label>
+<label>Şifre<input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
+<p id="hint" hidden>3–24 karakterlik kullanıcı adı seç. Harf, sayı, nokta, alt çizgi ve kısa çizgi kullanabilirsin. Şifre en az 8 karakter olmalı.</p>
+<button type="submit" id="submit">Giriş yap</button>
+<div class="tp-uv-load-row"><div class="tp-uv-loading" id="accountLoading" aria-hidden="true" hidden><div class="tp-uv-loading-ring"><div><div><div><div><div><div><div><div></div></div></div></div></div></div></div></div></div></div><p id="status" role="status"></p></div>
+</form>
+<form id="challengeForm" hidden>
+ <label><span id="challengeQuestion"></span><input id="challengeAnswer" type="password" maxlength="128" required autocomplete="off"></label>
+ <button type="submit" id="challengeSubmit">Yanıtı doğrula</button>
+ <p id="challengeStatus" role="status"></p>
+ <button id="challengeBack" type="button">Girişe dön</button>
+</form>
+</main>
+<script>
+const get=id=>document.getElementById(id);
+
+
+const lightDuration=15000;
+const lightFragment="#version 300 es\nprecision highp float;\n/*********\n* made by Matthias Hurrle (@atzedent)\n*/\nout vec4 O;\nuniform float time;\nuniform vec2 resolution;\n\n#define FC gl_FragCoord.xy\n#define R  resolution\n#define T  time\n#define hue(a) (.6+.6*cos(6.3*(a)+vec3(0,83,21)))\n\nfloat rnd(float a) {\n  vec2 p = fract(a * vec2(12.9898, 78.233));\n  p += dot(p, p*345.);\n  return fract(p.x * p.y);\n}\nvec3 pattern(vec2 uv) {\n  vec3 col = vec3(0.);\n  for (float i=.0; i++<20.;) {\n    float a = rnd(i);\n    vec2 n = vec2(a, fract(a*34.56));\n    vec2 p = sin(n*(T+7.) + T*.5);\n    float d = dot(uv-p, uv-p);\n    col += .00125/d * hue(dot(uv,uv) + i*.125 + T);\n  }\n  return col;\n}\nvoid main(void) {\n  vec2 uv = (FC - .5 * R) / min(R.x, R.y);\n  vec3 col = vec3(0.);\n  float s = 2.4;\n  float a = atan(uv.x, uv.y);\n  float b = length(uv);\n  uv = vec2(a * 5. / 6.28318, .05 / tan(b) + T);\n  uv = fract(uv) - .5;\n  col += pattern(uv * s);\n  O = vec4(col, 1.);\n}";
+const lightVertex="#version 300 es\nprecision highp float;\nin vec2 position;\nvoid main(){\n  gl_Position = vec4(position, 0.0, 1.0);\n}";
+
+function createLightSpeed(canvas, onUnavailable){
+  const gl=canvas.getContext('webgl2',{alpha:false,antialias:false});
+  if(!gl){onUnavailable();return ()=>{};}
+  let vertex,fragment,program,buffer,frame;
+  let stopped=false;
+  function stop(){
+    if(stopped)return;
+    stopped=true;
+    cancelAnimationFrame(frame);
+    window.removeEventListener('resize',resize);
+    canvas.removeEventListener('webglcontextlost',contextLost);
+    if(buffer)gl.deleteBuffer(buffer);
+    if(program)gl.deleteProgram(program);
+    if(vertex)gl.deleteShader(vertex);
+    if(fragment)gl.deleteShader(fragment);
+  }
+  function contextLost(){stop();onUnavailable();}
+  function compile(type,text){
+    const shader=gl.createShader(type);
+    if(!shader)throw Error('Shader ayrılmadı.');
+    gl.shaderSource(shader,text);
+    gl.compileShader(shader);
+    if(gl.getShaderParameter(shader,gl.COMPILE_STATUS))return shader;
+    gl.deleteShader(shader);
+    throw Error('Shader derlenemedi.');
+  }
+  function resize(){
+    const ratio=Math.min(window.devicePixelRatio||1,1.5,1600/Math.max(1,canvas.clientWidth,canvas.clientHeight));
+    canvas.width=Math.max(1,Math.round(canvas.clientWidth*ratio));
+    canvas.height=Math.max(1,Math.round(canvas.clientHeight*ratio));
+    gl.viewport(0,0,canvas.width,canvas.height);
+  }
+  try{
+    vertex=compile(gl.VERTEX_SHADER,lightVertex);
+    fragment=compile(gl.FRAGMENT_SHADER,lightFragment);
+    program=gl.createProgram();
+    if(!program)throw Error('Program ayrılmadı.');
+    gl.attachShader(program,vertex);gl.attachShader(program,fragment);gl.linkProgram(program);
+    if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Shader bağlanamadı.');
+    gl.useProgram(program);
+    buffer=gl.createBuffer();
+    if(!buffer)throw Error('Tampon ayrılmadı.');
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,1,-1,-1,1,1,1,-1]),gl.STATIC_DRAW);
+    const position=gl.getAttribLocation(program,'position');
+    const time=gl.getUniformLocation(program,'time');
+    const resolution=gl.getUniformLocation(program,'resolution');
+    if(position<0||time===null||resolution===null)throw Error('Shader girdileri eksik.');
+    gl.enableVertexAttribArray(position);
+    gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+    resize();
+    window.addEventListener('resize',resize);
+    canvas.addEventListener('webglcontextlost',contextLost);
+    let started;
+    function draw(now){
+      if(stopped)return;
+      started??=now;
+      gl.uniform1f(time,(now-started)/1000);
+      gl.uniform2f(resolution,canvas.width,canvas.height);
+      gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+      frame=requestAnimationFrame(draw);
+    }
+    frame=requestAnimationFrame(draw);
+  }catch{
+    stop();
+    onUnavailable();
+  }
+  return stop;
+}
+function startLightIntro(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const intro=get('trafficIntro'),scene=get('trafficIntroScene'),card=get('loginCard');
+  intro.hidden=false;
+  card.hidden=true;
+  const stopLight=createLightSpeed(get('lightSpeed'),()=>scene.classList.add('tp-light-fallback'));
+  let slideTimer,endTimer;
+  function leave(){
+    if(intro.hidden)return;
+    clearTimeout(slideTimer);clearTimeout(endTimer);
+    window.removeEventListener('keydown',escape);
+    stopLight();
+    intro.hidden=true;card.hidden=false;
+    card.classList.add('tp-arrive');
+    get('username').focus({preventScroll:true});
+  }
+  function escape(event){if(event.key==='Escape')leave();}
+  get('trafficIntroSkip').addEventListener('click',leave);
+  window.addEventListener('keydown',escape);
+  slideTimer=setTimeout(()=>scene.classList.add('tp-light-exit'),lightDuration-600);
+  endTimer=setTimeout(leave,lightDuration);
+}
+startLightIntro();
+let mode='login';
+for(const button of ['login','register'])get(button).onclick=()=>{
+  mode=button;
+  for(const tab of ['login','register'])get(tab).setAttribute('aria-pressed',String(tab===mode));
+  get('submit').textContent=get(mode).textContent;
+  get('password').autocomplete=mode==='register'?'new-password':'current-password';
+  get('hint').hidden=mode!=='register';
+  get('status').textContent='';
+};
+get('form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  get('submit').disabled=true;
+  get('status').textContent='İşleniyor…';
+  get('accountLoading').hidden=false;
+  try{
+    const response=await fetch('/auth/'+mode,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({username:get('username').value,password:get('password').value})});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error??'İşlem tamamlanamadı.');
+    if(data.challengeRequired){
+      get('password').value='';
+      get('accountLoading').hidden=true;
+      get('status').textContent='';
+      get('submit').disabled=false;
+      get('form').hidden=true;get('challengeForm').hidden=false;
+      get('login').disabled=true;get('register').disabled=true;
+      get('challengeQuestion').textContent=data.question;
+      get('challengeAnswer').focus();
+      return;
+    }
+    location.replace('/oyun.html');
+  }catch(error){get('accountLoading').hidden=true;get('status').textContent=error.message;get('submit').disabled=false;}
+});
+get('challengeBack').addEventListener('click',()=>{
+  get('challengeForm').hidden=true;get('form').hidden=false;
+  get('challengeAnswer').value='';get('challengeStatus').textContent='';
+  get('login').disabled=false;get('register').disabled=false;get('password').focus();
+});
+get('challengeForm').addEventListener('submit',async event=>{
+  event.preventDefault();get('challengeSubmit').disabled=true;
+  get('challengeStatus').textContent='Doğrulanıyor…';
+  try{
+    const response=await fetch('/auth/login/verify',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({answer:get('challengeAnswer').value})});
+    const data=await response.json();
+    if(!response.ok)throw Error(data.error??'Yanıt doğrulanamadı.');
+    location.replace('/oyun.html');
+  }catch(error){
+    get('challengeAnswer').value='';get('challengeStatus').textContent=error.message;
+    get('challengeSubmit').disabled=false;get('challengeAnswer').focus();
+  }
+});
+</script></body></html>
+
