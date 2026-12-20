@@ -1,5 +1,6 @@
 import express from 'express';
 import {addAuth} from './auth.mjs';
+import {addAdmin} from './admin.mjs';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {createProviders} from './providers.mjs';
@@ -18,6 +19,7 @@ export function createApp(loadCams=createProviders(),authOptions={}) {
     next();
   });
   app.get('/healthz',(req,res)=>res.json({ok:true}));
+  addAdmin(app,authOptions);
   addAuth(app,{loginPage:fileURLToPath(new URL('./login.html',import.meta.url)),...authOptions});
   app.get('/countries',(req,res)=>res.json([...new Set(cities.map(city=>city.country))]
     .map(code=>({code,name:countries.of(code)})).sort((a,b)=>a.name.localeCompare(b.name,'tr'))));
